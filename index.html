@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Обратный аукцион — dev</title>
+    <style>
+      html,body{margin:0;background:#07080b}
+      /* Page scrollbar: thin, dark track, golden thumb on hover. */
+      html { scrollbar-gutter: stable; }
+      ::-webkit-scrollbar { width: 12px; height: 12px; }
+      ::-webkit-scrollbar-track { background: #07080b; }
+      ::-webkit-scrollbar-thumb { background: #2a2f3b; border-radius: 999px; border: 3px solid #07080b; }
+      ::-webkit-scrollbar-thumb:hover { background: #ffd23f; }
+      ::-webkit-scrollbar-corner { background: #07080b; }
+      @supports not selector(::-webkit-scrollbar) { html { scrollbar-width: thin; scrollbar-color: #2a2f3b #07080b; } }
+    </style>
+  </head>
+  <body>
+    <div id="auction-root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

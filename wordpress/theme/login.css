@@ -1,0 +1,165 @@
+/*
+ * wp-login.php in the site's style: dark page, glowing yellow accents, the "Reverse" logo.
+ * Loaded by functions.php (login_enqueue_scripts). Covers login, lost password, reset password, register,
+ * error / message boxes, the language switcher and the interim (session expired) login.
+ */
+body.login {
+	min-height: 100vh;
+	background:
+		radial-gradient(60% 50% at 15% 0%, rgba(255, 210, 63, 0.14), transparent 70%),
+		radial-gradient(50% 50% at 90% 100%, rgba(255, 59, 59, 0.12), transparent 70%),
+		#08090c;
+	color: #e9ebef;
+	font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+.login #login { width: 380px; max-width: calc(100% - 32px); padding: 40px 0 24px; margin: 0 auto; }
+
+/* Logo: the yellow square with the falling arrow + site name. */
+.login h1 { margin-bottom: 26px; }
+.login h1 a {
+	background: url(icons/favicon.svg) center top / 64px 64px no-repeat;
+	width: auto; height: auto; padding-top: 80px; margin: 0 auto;
+	text-indent: 0; overflow: visible;
+	font-size: 26px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; color: #fff;
+	filter: drop-shadow(0 10px 26px rgba(255, 210, 63, 0.35));
+	outline: none; box-shadow: none;
+}
+.login h1 a:focus-visible { outline: 2px solid #ffd23f; outline-offset: 6px; border-radius: 8px; }
+
+/* The card. */
+.login form,
+.login .wp-login-logo + form {
+	margin: 0;
+	padding: 28px 26px 24px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+	border: 1px solid rgba(255, 255, 255, 0.09);
+	border-radius: 20px;
+	box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+	backdrop-filter: blur(10px);
+	color: #e9ebef;
+}
+.login form .input,
+.login input[type="text"],
+.login input[type="password"],
+.login input[type="email"] {
+	margin: 6px 0 18px;
+	min-height: 46px;
+	padding: 0 14px;
+	font-size: 16px;
+	color: #fff;
+	background: rgba(0, 0, 0, 0.35);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 12px;
+	box-shadow: none;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+.login form .input:focus,
+.login input[type="text"]:focus,
+.login input[type="password"]:focus,
+.login input[type="email"]:focus {
+	border-color: #ffd23f;
+	box-shadow: 0 0 0 3px rgba(255, 210, 63, 0.2);
+	outline: none;
+}
+.login input:-webkit-autofill {
+	-webkit-text-fill-color: #fff;
+	-webkit-box-shadow: 0 0 0 100px #15171c inset;
+	caret-color: #fff;
+}
+.login label { color: #b9bec8; font-size: 14px; font-weight: 500; }
+.login .description, .login .indicator-hint { color: #8b919c; font-size: 13px; }
+
+/* Show-password eye. */
+.login .wp-pwd { position: relative; }
+.login .button.wp-hide-pw {
+	height: 44px; min-width: 44px; top: 1px; right: 1px;
+	color: #8b919c; background: transparent; border: 0; box-shadow: none;
+}
+.login .button.wp-hide-pw:hover, .login .button.wp-hide-pw:focus { color: #ffd23f; background: transparent; box-shadow: none; }
+.login .button.wp-hide-pw .dashicons { top: 0.6rem; }
+
+/* Remember me. */
+.login .forgetmenot { margin: 4px 0 18px; float: none; }
+.login input[type="checkbox"] {
+	width: 18px; height: 18px; margin: -2px 8px 0 0;
+	background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 5px; box-shadow: none;
+}
+.login input[type="checkbox"]:checked { background: #ffd23f; border-color: #ffd23f; }
+.login input[type="checkbox"]:checked::before {
+	content: ""; position: absolute; width: 5px; height: 9px; margin: 2px 0 0 5.5px;
+	border: solid #141000; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.login input[type="checkbox"]:focus { border-color: #ffd23f; box-shadow: 0 0 0 3px rgba(255, 210, 63, 0.2); }
+
+/* Primary button: the site's yellow gradient. */
+.login .submit { display: block; clear: both; }
+.login .button-primary,
+.login .button.button-large {
+	float: none; width: 100%; height: 48px; min-height: 48px; padding: 0 20px;
+	font-size: 15.5px; font-weight: 700; line-height: 46px;
+	color: #141000; text-shadow: none;
+	background: linear-gradient(135deg, #ffe27a, #ffd23f 55%, #e6a700);
+	border: 0; border-radius: 12px;
+	box-shadow: 0 12px 30px -12px rgba(255, 210, 63, 0.75);
+	transition: filter 0.15s, transform 0.1s;
+}
+.login .button-primary:hover, .login .button-primary:focus { color: #141000; background: linear-gradient(135deg, #ffe27a, #ffd23f 55%, #e6a700); filter: brightness(1.07); box-shadow: 0 12px 30px -10px rgba(255, 210, 63, 0.9); }
+.login .button-primary:focus { outline: 2px solid #fff; outline-offset: 2px; }
+.login .button-primary:active { transform: translateY(1px); }
+.login .button-secondary, .login .button:not(.button-primary):not(.wp-hide-pw) {
+	color: #e9ebef; background: transparent; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 10px;
+}
+.login .button-secondary:hover, .login .button:not(.button-primary):not(.wp-hide-pw):hover { color: #fff; border-color: rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.04); }
+
+/* Messages and errors. */
+.login .message, .login .notice, .login .success, .login #login_error {
+	margin: 0 0 16px; padding: 12px 14px;
+	color: #e9ebef; font-size: 14px;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.1); border-left: 4px solid #ffd23f; border-radius: 12px;
+	box-shadow: none;
+}
+.login #login_error, .login .notice-error { border-left-color: #ff3b3b; background: rgba(255, 59, 59, 0.08); }
+.login .success, .login .notice-success { border-left-color: #2fd47a; background: rgba(47, 212, 122, 0.07); }
+.login .message a, .login .notice a, .login #login_error a { color: #ffd23f; }
+
+/* Links under the card. */
+.login #nav, .login #backtoblog { margin: 18px 0 0; padding: 0; text-align: center; font-size: 14px; color: #4b505a; }
+.login #backtoblog { margin-top: 10px; }
+.login #nav a, .login #backtoblog a, .login .privacy-policy-page-link a { color: #9aa0ab; text-decoration: none; transition: color 0.15s; }
+.login #nav a:hover, .login #backtoblog a:hover, .login .privacy-policy-page-link a:hover, .login #nav a:focus, .login #backtoblog a:focus { color: #ffd23f; box-shadow: none; }
+.login .privacy-policy-page-link { margin: 20px 0 0; }
+
+/* Password strength meter (reset password). */
+.login #pass-strength-result { margin: -8px 0 14px; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.04); color: #e9ebef; }
+.login #pass-strength-result.short, .login #pass-strength-result.bad { background: rgba(255, 59, 59, 0.15); border-color: rgba(255, 59, 59, 0.5); }
+.login #pass-strength-result.good { background: rgba(255, 210, 63, 0.15); border-color: rgba(255, 210, 63, 0.5); }
+.login #pass-strength-result.strong { background: rgba(47, 212, 122, 0.15); border-color: rgba(47, 212, 122, 0.5); }
+.login .pw-weak { color: #b9bec8; }
+
+/* Language switcher at the bottom. */
+.login .language-switcher { margin-top: 18px; padding-bottom: 24px; }
+.login .language-switcher form { padding: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.login .language-switcher label { display: inline-flex; align-items: center; gap: 6px; }
+.login .language-switcher select { max-width: 100%; }
+.login .language-switcher label .dashicons { color: #8b919c; }
+.login .language-switcher select {
+	min-height: 38px; padding: 0 32px 0 12px; color: #e9ebef; background-color: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px;
+}
+.login .language-switcher select option { color: #111; }
+.login .language-switcher .button { height: 38px; min-height: 38px; line-height: 36px; }
+
+/* Interim login (session expired popup inside the admin). */
+.interim-login.login #login { padding-top: 16px; }
+
+@media (max-width: 480px) {
+	.login form { padding: 22px 18px 20px; }
+	.login h1 a { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.login * { transition: none !important; }
+}

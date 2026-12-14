@@ -1,0 +1,31 @@
+/*
+Theme Name: Reverse — Black Friday Auction
+Theme URI: https://example.com/reverse-auction
+Author: Reverse
+Description: Black Friday marketplace with reverse auctions: sellers lower prices themselves, buyers grab items before they sell out, invoices, waiting list and buyer reliability rating. Works out of the box after activation — no plugins or settings. Languages: Russian, English, Armenian. Demo data lives in the visitor's browser (localStorage).
+Version: 1.0.0
+Requires at least: 5.8
+Requires PHP: 7.2
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: reverse-auction
+Tags: dark, one-column, e-commerce, full-width-template
+*/
+
+/* The page around the widget. The widget's own styles are inside assets/auction.js (all under .ra-app). */
+html, body { margin: 0; background: #07080b; color: #9aa1b2; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body.admin-bar .ra-header { top: 32px; }
+@media (max-width: 782px) { body.admin-bar .ra-header { top: 46px; } }
+
+/* Page scrollbar: thin, dark track, golden thumb on hover. */
+html { scrollbar-gutter: stable; }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: #07080b; }
+::-webkit-scrollbar-thumb { background: #2a2f3b; border-radius: 999px; border: 3px solid #07080b; }
+::-webkit-scrollbar-thumb:hover { background: #ffd23f; }
+::-webkit-scrollbar-corner { background: #07080b; }
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-width: thin; scrollbar-color: #2a2f3b #07080b; } }
+
+.ra-noscript { max-width: 640px; margin: 80px auto; padding: 0 24px; text-align: center; }
+.ra-noscript__code { margin: 0 0 8px; font-size: 96px; font-weight: 800; line-height: 1; color: #ffd23f; }
+.ra-noscript a { color: #ffd23f; }
